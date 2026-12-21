@@ -84,15 +84,23 @@ const portfolioChat = document.getElementById('portfolio-chat');
 const chatLauncher = portfolioChat?.querySelector('.chat-launcher');
 const chatPanel = document.getElementById('chat-panel');
 const chatClose = portfolioChat?.querySelector('.chat-close');
+const chatResetButton = portfolioChat?.querySelector('.chat-reset');
 const chatForm = document.getElementById('chat-form');
 const chatInput = document.getElementById('chat-input');
 const chatMessages = document.getElementById('chat-messages');
 const chatSubmitButton = chatForm?.querySelector('button[type="submit"]');
+const chatWelcomeMessage = "Hi! Ask me about Ismail's education, skills, projects, or contact details.";
 let chatLabelTimeout;
 let idleChatLabelTimeout;
 let chatHasBeenInteracted = false;
 let isChatRequestPending = false;
 const chatHistory = [];
+
+function updateChatSendButton() {
+    if (chatSubmitButton) {
+        chatSubmitButton.disabled = isChatRequestPending || !chatInput?.value.trim();
+    }
+}
 
 function showChatLauncherLabel(duration = 2400) {
     if (!chatLauncher) return;
@@ -121,17 +129,10 @@ function setChatOpen(isOpen) {
 
     if (isOpen) {
         window.setTimeout(() => chatInput?.focus(), 180);
+    } else {
+        chatLauncher.focus();
     }
 }
-
-chatLauncher?.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse') {
-        chatLauncher.classList.remove('tap-bounce');
-        void chatLauncher.offsetWidth;
-        chatLauncher.classList.add('tap-bounce');
-        window.setTimeout(() => chatLauncher.classList.remove('tap-bounce'), 520);
-    }
-});
 
 chatLauncher?.addEventListener('click', () => {
     showChatLauncherLabel();
@@ -170,15 +171,31 @@ function appendChatMessage(text, sender) {
     return message;
 }
 
+function resetChat() {
+    if (!chatMessages || isChatRequestPending) return;
+
+    chatHistory.length = 0;
+    chatMessages.replaceChildren();
+    appendChatMessage(chatWelcomeMessage, 'bot');
+
+    if (chatInput) {
+        chatInput.value = '';
+        chatInput.focus();
+    }
+    updateChatSendButton();
+}
+
 async function submitChatQuestion(question) {
     const cleanQuestion = question.trim();
     if (!cleanQuestion || isChatRequestPending) return;
 
     appendChatMessage(cleanQuestion, 'user');
     const pendingMessage = appendChatMessage('Thinking...', 'bot');
+    if (!pendingMessage) return;
+
     isChatRequestPending = true;
-    if (chatInput) chatInput.disabled = true;
-    if (chatSubmitButton) chatSubmitButton.disabled = true;
+    updateChatSendButton();
+    if (chatResetButton) chatResetButton.disabled = true;
     chatForm?.setAttribute('aria-busy', 'true');
 
     try {
@@ -219,27 +236,27 @@ async function submitChatQuestion(question) {
             : "I couldn't get a reply because of an unexpected error.";
     } finally {
         isChatRequestPending = false;
-        if (chatInput) chatInput.disabled = false;
-        if (chatSubmitButton) chatSubmitButton.disabled = false;
+        updateChatSendButton();
+        if (chatResetButton) chatResetButton.disabled = false;
         chatForm?.removeAttribute('aria-busy');
         if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
-        chatInput?.focus();
+        if (chatPanel?.classList.contains('open')) chatInput?.focus();
     }
 }
 
 chatForm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!chatInput) return;
+    if (!chatInput || isChatRequestPending || !chatInput.value.trim()) return;
 
-    submitChatQuestion(chatInput.value);
+    const question = chatInput.value;
     chatInput.value = '';
+    updateChatSendButton();
+    submitChatQuestion(question);
 });
 
-portfolioChat?.querySelectorAll('[data-question]').forEach((button) => {
-    button.addEventListener('click', () => {
-        submitChatQuestion(button.dataset.question || '');
-    });
-});
+chatInput?.addEventListener('input', updateChatSendButton);
+chatResetButton?.addEventListener('click', resetChat);
+updateChatSendButton();
 
 if (chatLauncher && chatPanel) {
     idleChatLabelTimeout = window.setTimeout(() => {

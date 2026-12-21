@@ -515,34 +515,33 @@
 
         <section class="chat-panel" id="chat-panel" aria-label="Portfolio assistant" aria-hidden="true">
             <header class="chat-header">
-                <div>
+                <div class="chat-identity">
                     <span class="chat-avatar"><i class="fas fa-user-astronaut" aria-hidden="true"></i></span>
                     <div>
-                        <strong>Ask about Ismail</strong>
-                        <small>Answers from provided portfolio data</small>
+                        <strong>Portfolio assistant</strong>
+                        <small>Ask about Ismail's background and work</small>
                     </div>
                 </div>
-                <button class="chat-close" type="button" aria-label="Close portfolio assistant">
-                    <i class="fas fa-xmark" aria-hidden="true"></i>
-                </button>
+                <div class="chat-actions">
+                    <button class="chat-reset" type="button" aria-label="Clear conversation" title="Clear conversation">
+                        <i class="fas fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                    <button class="chat-close" type="button" aria-label="Close portfolio assistant" title="Close chat">
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
             </header>
 
-            <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
                 <div class="chat-message bot-message">
                     Hi! Ask me about Ismail's education, skills, projects, or contact details.
                 </div>
             </div>
 
-            <div class="chat-suggestions" aria-label="Suggested questions">
-                <button type="button" data-question="What are his skills?">Skills</button>
-                <button type="button" data-question="Tell me about his projects">Projects</button>
-                <button type="button" data-question="How can I contact him?">Contact</button>
-            </div>
-
             <form class="chat-form" id="chat-form">
                 <label class="sr-only" for="chat-input">Ask about the portfolio</label>
-                <input id="chat-input" type="text" placeholder="Ask about the portfolio..." autocomplete="off" maxlength="180">
-                <button type="submit" aria-label="Send message">
+                <input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off" maxlength="180" enterkeyhint="send">
+                <button type="submit" aria-label="Send message" title="Send message" disabled>
                     <i class="fas fa-paper-plane" aria-hidden="true"></i>
                 </button>
             </form>
