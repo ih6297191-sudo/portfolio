@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by MD. ISMAIL HOSSAIN">
+    <title>Projects | MD. ISMAIL HOSSAIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body class="inner-page">
+    <header class="site-header scrolled">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="brand" href="index.html" aria-label="Ismail portfolio home">
+                <span class="brand-mark">IH</span><span>Ismail</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="index.html#about">About</a>
+                <a class="nav-link" href="index.html#skills">Skills</a>
+                <a class="nav-link active" href="projects.html">Projects</a>
+                <a class="nav-link" href="index.html#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="inner-hero">
+            <div class="container reveal">
+                <a class="back-link" href="index.html#projects"><i class="fa-solid fa-arrow-left"></i> Back to portfolio</a>
+                <p class="section-kicker">Project archive</p>
+                <h1>Selected <span>work.</span></h1>
+                <p>A growing collection of software and web projects focused on practical, useful experiences.</p>
+            </div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="container project-list">
+                <article class="catalog-card reveal">
+                    <div class="catalog-preview"><i class="fa-solid fa-users"></i></div>
+                    <div class="catalog-body">
+                        <div class="project-meta"><span>Featured web platform</span><span>01</span></div>
+                        <h2>CampusConnect</h2>
+                        <p>A peer-learning and skill-exchange platform that helps university students find helpers, share skills, and build a collaborative campus community.</p>
+                        <div class="tags"><span>JavaScript</span><span>Responsive Web</span><span>Community Platform</span></div>
+                        <div class="catalog-actions">
+                            <a href="https://ih6297191-sudo.github.io/aiubcampusconnect/" target="_blank" rel="noopener noreferrer">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://github.com/ih6297191-sudo/aiubcampusconnect" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="catalog-card reveal">
+                    <div class="catalog-preview system-preview-bg"><i class="fa-solid fa-car"></i></div>
+                    <div class="catalog-body">
+                        <div class="project-meta"><span>Console application</span><span>02</span></div>
+                        <h2>Vehicle Rental System</h2>
+                        <p>A Java console application for managing vehicle inventory, customer records, and rental bookings using file-based storage.</p>
+                        <div class="tags"><span>Java</span><span>File Storage</span><span>Object-Oriented Programming</span></div>
+                    </div>
+                </article>
+
+                <article class="catalog-card reveal">
+                    <div class="catalog-preview portfolio-preview-bg"><i class="fa-solid fa-window-maximize"></i></div>
+                    <div class="catalog-body">
+                        <div class="project-meta"><span>Web project</span><span>03</span></div>
+                        <h2>Personal Portfolio</h2>
+                        <p>A responsive, accessible portfolio designed to present skills, background, projects, publications, and contact information.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <div class="catalog-actions">
+                            <a href="https://github.com/ih6297191-sudo/Ismail" target="_blank" rel="noopener noreferrer">Source code <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="index.html"><span class="brand-mark">IH</span><span>Ismail</span></a>
+            <p>© <span id="year"></span> MD. ISMAIL HOSSAIN</p>
+            <a class="back-to-top" href="#" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
